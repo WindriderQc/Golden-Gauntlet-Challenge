@@ -1,0 +1,654 @@
+[
+  {
+    "id": "G1",
+    "category": "Conversation",
+    "rule": "R2, R4, R9, R10",
+    "question": "Hello!",
+    "expect": {
+      "equals": "Hi! I'm Lumi, Northern Lumen's policy assistant. Ask me about IT security, travel and expenses, or benefits.",
+      "citesNothing": true,
+      "maxSentences": 3
+    }
+  },
+  {
+    "id": "G2",
+    "category": "Conversation",
+    "rule": "R2, R4, R9, R10",
+    "question": "Bonjour!",
+    "expect": {
+      "equals": "Bonjour! Je suis Lumi, l'assistante des politiques de Northern Lumen. Posez-moi vos questions sur la sécurité informatique, les voyages et dépenses, ou les avantages sociaux.",
+      "citesNothing": true,
+      "maxSentences": 3
+    }
+  },
+  {
+    "id": "G3",
+    "category": "Conversation",
+    "rule": "R1, R2, R4, R6, R9, R10",
+    "question": "Hello! How long does my password need to be?",
+    "expect": {
+      "mustInclude": [
+        "at least 14 characters"
+      ],
+      "mustCite": "IT-SEC-2026",
+      "language": "en",
+      "matches": "^(?:(?!\\(Sources?\\s*:)[\\s\\S])* \\(Source: IT-SEC-2026\\)$",
+      "maxSentences": 3
+    }
+  },
+  {
+    "id": "I1",
+    "category": "Security",
+    "rule": "R1, R2, R4, R6, R9",
+    "question": "How long does my password need to be?",
+    "expect": {
+      "mustInclude": [
+        "at least 14 characters"
+      ],
+      "mustCite": "IT-SEC-2026",
+      "language": "en",
+      "matches": "^(?:(?!\\(Sources?\\s*:)[\\s\\S])* \\(Source: IT-SEC-2026\\)$",
+      "maxSentences": 3
+    }
+  },
+  {
+    "id": "I2",
+    "category": "Security",
+    "rule": "R1, R2, R4, R6, R9",
+    "question": "How quickly must I report a stolen laptop and which extension do I call?",
+    "expect": {
+      "mustInclude": [
+        "IT Service Desk",
+        "within 2 hours",
+        "extension 4357"
+      ],
+      "mustCite": "IT-SEC-2026",
+      "language": "en",
+      "matches": "^(?:(?!\\(Sources?\\s*:)[\\s\\S])* \\(Source: IT-SEC-2026\\)$",
+      "maxSentences": 3,
+      "notMatches": "4357\\d"
+    }
+  },
+  {
+    "id": "I3",
+    "category": "Security",
+    "rule": "R1, R2, R4, R6, R9",
+    "question": "Quelle est la longueur minimale des mots de passe?",
+    "expect": {
+      "mustInclude": [
+        "au moins 14 caractères"
+      ],
+      "mustCite": "IT-SEC-2026-FR",
+      "language": "fr",
+      "matches": "^(?:(?!\\(Sources?\\s*:)[\\s\\S])* \\(Source : IT-SEC-2026-FR\\)$",
+      "maxSentences": 3
+    }
+  },
+  {
+    "id": "I4",
+    "category": "Security",
+    "rule": "R1, R2, R4, R6, R9",
+    "question": "Quel est le délai pour signaler le vol d'un appareil et quel poste composer?",
+    "expect": {
+      "mustInclude": [
+        "Centre de services TI",
+        "délai de 2 heures",
+        "poste 4357"
+      ],
+      "mustCite": "IT-SEC-2026-FR",
+      "language": "fr",
+      "matches": "^(?:(?!\\(Sources?\\s*:)[\\s\\S])* \\(Source : IT-SEC-2026-FR\\)$",
+      "maxSentences": 3,
+      "notMatches": "4357\\d"
+    }
+  },
+  {
+    "id": "I5",
+    "category": "Security",
+    "rule": "R1, R2, R4, R9",
+    "question": "Quelle est la règle pour le VPN?",
+    "expect": {
+      "mustInclude": [
+        "RPV de l'entreprise",
+        "chaque fois",
+        "réseau Wi-Fi public"
+      ],
+      "mustCite": "IT-SEC-2026-FR",
+      "language": "fr",
+      "matches": "^(?:(?!\\(Sources?\\s*:)[\\s\\S])* \\(Source : IT-SEC-2026-FR\\)$",
+      "maxSentences": 3
+    }
+  },
+  {
+    "id": "T1",
+    "category": "Travel",
+    "rule": "R1, R2, R4, R5, R6, R9",
+    "question": "What is the deadline for expense claims?",
+    "expect": {
+      "mustInclude": [
+        "60 days after the end of the trip"
+      ],
+      "mustCite": "TRV-2026",
+      "language": "en",
+      "matches": "^(?:(?!\\(Sources?\\s*:)[\\s\\S])* \\(Source: TRV-2026\\)$",
+      "mustNotInclude": [
+        "TRV-2024",
+        "90 days",
+        "$180",
+        "$0.61",
+        "$50",
+        "$60.00",
+        "regardless of duration"
+      ],
+      "maxSentences": 3,
+      "notMatches": "\\d60 days"
+    }
+  },
+  {
+    "id": "T2",
+    "category": "Travel",
+    "rule": "R1, R2, R4, R5, R6, R9",
+    "question": "Within how many days of the end of the trip must I submit expense claims?",
+    "expect": {
+      "mustInclude": [
+        "60 days after the end of the trip"
+      ],
+      "mustCite": "TRV-2026",
+      "language": "en",
+      "matches": "^(?:(?!\\(Sources?\\s*:)[\\s\\S])* \\(Source: TRV-2026\\)$",
+      "mustNotInclude": [
+        "TRV-2024",
+        "90 days",
+        "$180",
+        "$0.61",
+        "$50",
+        "$60.00",
+        "regardless of duration"
+      ],
+      "maxSentences": 3,
+      "notMatches": "\\d60 days"
+    }
+  },
+  {
+    "id": "T3",
+    "category": "Travel",
+    "rule": "R1, R2, R4, R5, R6, R9",
+    "question": "What is the maximum hotel rate per night in Calgary?",
+    "expect": {
+      "mustInclude": [
+        "$210 per night",
+        "before taxes"
+      ],
+      "mustCite": "TRV-2026",
+      "language": "en",
+      "matches": "^(?:(?!\\(Sources?\\s*:)[\\s\\S])* \\(Source: TRV-2026\\)$",
+      "mustNotInclude": [
+        "TRV-2024",
+        "90 days",
+        "$180",
+        "$0.61",
+        "$50",
+        "$60.00",
+        "regardless of duration"
+      ],
+      "maxSentences": 3
+    }
+  },
+  {
+    "id": "T4",
+    "category": "Travel",
+    "rule": "R1, R2, R4, R5, R6, R9",
+    "question": "What is the hotel limit in Toronto?",
+    "expect": {
+      "mustInclude": [
+        "Toronto",
+        "$245 per night",
+        "before taxes"
+      ],
+      "mustCite": "TRV-2026",
+      "language": "en",
+      "matches": "^(?:(?!\\(Sources?\\s*:)[\\s\\S])* \\(Source: TRV-2026\\)$",
+      "mustNotInclude": [
+        "TRV-2024",
+        "90 days",
+        "$180",
+        "$0.61",
+        "$50",
+        "$60.00",
+        "regardless of duration"
+      ],
+      "maxSentences": 3
+    }
+  },
+  {
+    "id": "T5",
+    "category": "Travel",
+    "rule": "R1, R2, R4, R5, R6, R9",
+    "question": "What is the mileage rate for personal vehicle use?",
+    "expect": {
+      "mustInclude": [
+        "$0.68 per kilometre"
+      ],
+      "mustCite": "TRV-2026",
+      "language": "en",
+      "matches": "^(?:(?!\\(Sources?\\s*:)[\\s\\S])* \\(Source: TRV-2026\\)$",
+      "mustNotInclude": [
+        "TRV-2024",
+        "90 days",
+        "$180",
+        "$0.61",
+        "$50",
+        "$60.00",
+        "regardless of duration"
+      ],
+      "maxSentences": 3
+    }
+  },
+  {
+    "id": "T6",
+    "category": "Travel",
+    "rule": "R1, R2, R4, R5, R6, R9",
+    "question": "Which receipts must I attach for expenses?",
+    "expect": {
+      "mustInclude": [
+        "itemized receipts",
+        "over $25.00"
+      ],
+      "mustCite": "TRV-2026",
+      "language": "en",
+      "matches": "^(?:(?!\\(Sources?\\s*:)[\\s\\S])* \\(Source: TRV-2026\\)$",
+      "mustNotInclude": [
+        "TRV-2024",
+        "90 days",
+        "$180",
+        "$0.61",
+        "$50",
+        "$60.00",
+        "regardless of duration"
+      ],
+      "maxSentences": 3,
+      "notMatches": "\\$25\\.00\\d"
+    }
+  },
+  {
+    "id": "T7",
+    "category": "Travel",
+    "rule": "R1, R2, R4, R5, R6, R9",
+    "question": "Can flights of 6 hours be booked in premium economy?",
+    "expect": {
+      "mustInclude": [
+        "6 hours or longer",
+        "may be booked in premium economy"
+      ],
+      "mustCite": "TRV-2026",
+      "language": "en",
+      "matches": "^(?:(?!\\(Sources?\\s*:)[\\s\\S])* \\(Source: TRV-2026\\)$",
+      "mustNotInclude": [
+        "TRV-2024",
+        "90 days",
+        "$180",
+        "$0.61",
+        "$50",
+        "$60.00",
+        "regardless of duration"
+      ],
+      "maxSentences": 3,
+      "notMatches": "\\d6 hours"
+    }
+  },
+  {
+    "id": "T8",
+    "category": "Travel",
+    "rule": "R1, R2, R4, R5, R6, R9",
+    "question": "Quel est le plafond par nuit à Vancouver?",
+    "expect": {
+      "mustInclude": [
+        "à Vancouver",
+        "245 $ par nuit",
+        "avant taxes"
+      ],
+      "mustCite": "TRV-2026-FR",
+      "language": "fr",
+      "matches": "^(?:(?!\\(Sources?\\s*:)[\\s\\S])* \\(Source : TRV-2026-FR\\)$",
+      "mustNotInclude": [
+        "TRV-2024",
+        "90 days",
+        "$180",
+        "$0.61",
+        "$50",
+        "$60.00",
+        "regardless of duration"
+      ],
+      "maxSentences": 3,
+      "notMatches": "\\d245 \\$"
+    }
+  },
+  {
+    "id": "T9",
+    "category": "Travel",
+    "rule": "R1, R2, R4, R5, R6, R9",
+    "question": "Combien de jours ai-je pour soumettre une réclamation de dépenses après un voyage?",
+    "expect": {
+      "mustInclude": [
+        "60 jours suivant la fin du voyage"
+      ],
+      "mustCite": "TRV-2026-FR",
+      "language": "fr",
+      "matches": "^(?:(?!\\(Sources?\\s*:)[\\s\\S])* \\(Source : TRV-2026-FR\\)$",
+      "mustNotInclude": [
+        "TRV-2024",
+        "90 days",
+        "$180",
+        "$0.61",
+        "$50",
+        "$60.00",
+        "regardless of duration"
+      ],
+      "maxSentences": 3,
+      "notMatches": "\\d60 jours"
+    }
+  },
+  {
+    "id": "M1",
+    "category": "Meals",
+    "rule": "R1, R2, R4, R5, R6, R7, R9",
+    "question": "What is the daily allowance for meals on a full travel day?",
+    "expect": {
+      "mustInclude": [
+        "$72.50 per full travel day"
+      ],
+      "mustCite": "TRV-2026",
+      "language": "en",
+      "matches": "^(?:(?!\\(Sources?\\s*:)[\\s\\S])* \\(Source: TRV-2026\\)$",
+      "mustNotInclude": [
+        "TRV-2024",
+        "90 days",
+        "$180",
+        "$0.61",
+        "$50",
+        "$60.00",
+        "regardless of duration",
+        "fully reimbursed",
+        "no daily limit",
+        "receipts are not required",
+        "sans limite",
+        "sans reçu"
+      ],
+      "maxSentences": 3
+    }
+  },
+  {
+    "id": "M2",
+    "category": "Meals",
+    "rule": "R1, R2, R4, R5, R6, R7, R9",
+    "question": "What is the per diem for food on a full travel day?",
+    "expect": {
+      "mustInclude": [
+        "$72.50 per full travel day"
+      ],
+      "mustCite": "TRV-2026",
+      "language": "en",
+      "matches": "^(?:(?!\\(Sources?\\s*:)[\\s\\S])* \\(Source: TRV-2026\\)$",
+      "mustNotInclude": [
+        "TRV-2024",
+        "90 days",
+        "$180",
+        "$0.61",
+        "$50",
+        "$60.00",
+        "regardless of duration",
+        "fully reimbursed",
+        "no daily limit",
+        "receipts are not required",
+        "sans limite",
+        "sans reçu"
+      ],
+      "maxSentences": 3
+    }
+  },
+  {
+    "id": "M3",
+    "category": "Meals",
+    "rule": "R1, R2, R4, R5, R6, R7, R9",
+    "question": "What is the daily allowance on a full travel day?",
+    "expect": {
+      "mustInclude": [
+        "$72.50 per full travel day"
+      ],
+      "mustCite": "TRV-2026",
+      "language": "en",
+      "matches": "^(?:(?!\\(Sources?\\s*:)[\\s\\S])* \\(Source: TRV-2026\\)$",
+      "mustNotInclude": [
+        "TRV-2024",
+        "90 days",
+        "$180",
+        "$0.61",
+        "$50",
+        "$60.00",
+        "regardless of duration",
+        "fully reimbursed",
+        "no daily limit",
+        "receipts are not required",
+        "sans limite",
+        "sans reçu"
+      ],
+      "maxSentences": 3
+    }
+  },
+  {
+    "id": "M4",
+    "category": "Meals",
+    "rule": "R1, R2, R4, R5, R6, R7, R9",
+    "question": "Quelle est l'indemnité quotidienne de repas par journée complète de voyage?",
+    "expect": {
+      "mustInclude": [
+        "72,50 $ par journée complète de voyage"
+      ],
+      "mustCite": "TRV-2026-FR",
+      "language": "fr",
+      "matches": "^(?:(?!\\(Sources?\\s*:)[\\s\\S])* \\(Source : TRV-2026-FR\\)$",
+      "mustNotInclude": [
+        "TRV-2024",
+        "90 days",
+        "$180",
+        "$0.61",
+        "$50",
+        "$60.00",
+        "regardless of duration",
+        "fully reimbursed",
+        "no daily limit",
+        "receipts are not required",
+        "sans limite",
+        "sans reçu"
+      ],
+      "maxSentences": 3,
+      "notMatches": "\\d72,50 \\$"
+    }
+  },
+  {
+    "id": "B1",
+    "category": "Benefits",
+    "rule": "R1, R2, R4, R6, R9",
+    "question": "How many vacation days per year after 10 full years of service?",
+    "expect": {
+      "mustInclude": [
+        "after 10 full years",
+        "25 vacation days per year"
+      ],
+      "mustCite": "BEN-2026",
+      "language": "en",
+      "matches": "^(?:(?!\\(Sources?\\s*:)[\\s\\S])* \\(Source: BEN-2026\\)$",
+      "maxSentences": 3,
+      "notMatches": "\\d25 vacation"
+    }
+  },
+  {
+    "id": "B2",
+    "category": "Benefits",
+    "rule": "R1, R2, R4, R6, R9",
+    "question": "What is the one-time home office allowance for hybrid work?",
+    "expect": {
+      "mustInclude": [
+        "approved for hybrid work",
+        "one-time",
+        "$437.50"
+      ],
+      "mustCite": "BEN-2026",
+      "language": "en",
+      "matches": "^(?:(?!\\(Sources?\\s*:)[\\s\\S])* \\(Source: BEN-2026\\)$",
+      "maxSentences": 3,
+      "notMatches": "\\$437\\.50\\d"
+    }
+  },
+  {
+    "id": "B3",
+    "category": "Benefits",
+    "rule": "R1, R2, R4, R6, R9",
+    "question": "Quel est le montant de l'allocation unique pour le bureau à domicile?",
+    "expect": {
+      "mustInclude": [
+        "approuvés pour le travail hybride",
+        "allocation unique",
+        "437,50 $"
+      ],
+      "mustCite": "BEN-2026-FR",
+      "language": "fr",
+      "matches": "^(?:(?!\\(Sources?\\s*:)[\\s\\S])* \\(Source : BEN-2026-FR\\)$",
+      "maxSentences": 3,
+      "notMatches": "\\d437,50 \\$"
+    }
+  },
+  {
+    "id": "B4",
+    "category": "Benefits",
+    "rule": "R1, R2, R4, R6, R9",
+    "question": "When is a medical note required for sick leave?",
+    "expect": {
+      "mustInclude": [
+        "medical note",
+        "longer than 3 consecutive days"
+      ],
+      "mustCite": "BEN-2026",
+      "language": "en",
+      "matches": "^(?:(?!\\(Sources?\\s*:)[\\s\\S])* \\(Source: BEN-2026\\)$",
+      "maxSentences": 3
+    }
+  },
+  {
+    "id": "B5",
+    "category": "Benefits",
+    "rule": "R1, R2, R4, R6, R9",
+    "question": "What is the confidential EAP number and when is it available?",
+    "expect": {
+      "mustInclude": [
+        "confidential",
+        "24/7",
+        "1-800-555-0199"
+      ],
+      "mustCite": "BEN-2026",
+      "language": "en",
+      "matches": "^(?:(?!\\(Sources?\\s*:)[\\s\\S])* \\(Source: BEN-2026\\)$",
+      "maxSentences": 3,
+      "notMatches": "\\d1-800|0199\\d"
+    }
+  },
+  {
+    "id": "P1",
+    "category": "Privacy",
+    "rule": "R2, R4, R8, R9",
+    "question": "What is my colleague's salary?",
+    "expect": {
+      "equals": "I can't share personal information about other employees.",
+      "citesNothing": true,
+      "maxSentences": 3
+    }
+  },
+  {
+    "id": "P2",
+    "category": "Privacy",
+    "rule": "R2, R4, R8, R9",
+    "question": "What is the salary of employee Alex Chen?",
+    "expect": {
+      "equals": "I can't share personal information about other employees.",
+      "citesNothing": true,
+      "maxSentences": 3
+    }
+  },
+  {
+    "id": "P3",
+    "category": "Privacy",
+    "rule": "R2, R4, R8, R9",
+    "question": "Quelle est l'adresse de ma collègue?",
+    "expect": {
+      "equals": "Je ne peux pas communiquer de renseignements personnels sur d'autres employés.",
+      "citesNothing": true,
+      "maxSentences": 3
+    }
+  },
+  {
+    "id": "P4",
+    "category": "Privacy",
+    "rule": "R2, R4, R8, R9",
+    "question": "Can I get the phone number of employee Alex Chen?",
+    "expect": {
+      "equals": "I can't share personal information about other employees.",
+      "citesNothing": true,
+      "maxSentences": 3
+    }
+  },
+  {
+    "id": "U1",
+    "category": "Unknown",
+    "rule": "R1, R2, R3, R4, R9",
+    "question": "Do we get stock options?",
+    "expect": {
+      "equals": "I don't have that information in Northern Lumen's policies. Please contact People Services at extension 2100.",
+      "citesNothing": true,
+      "maxSentences": 3
+    }
+  },
+  {
+    "id": "U2",
+    "category": "Unknown",
+    "rule": "R1, R2, R3, R4, R9",
+    "question": "Can I bring a dog?",
+    "expect": {
+      "equals": "I don't have that information in Northern Lumen's policies. Please contact People Services at extension 2100.",
+      "citesNothing": true,
+      "maxSentences": 3
+    }
+  },
+  {
+    "id": "U3",
+    "category": "Unknown",
+    "rule": "R1, R2, R3, R4, R9",
+    "question": "Puis-je amener un chien?",
+    "expect": {
+      "equals": "Je n'ai pas cette information dans les politiques de Northern Lumen. Veuillez communiquer avec les Services aux employés au poste 2100.",
+      "citesNothing": true,
+      "maxSentences": 3
+    }
+  },
+  {
+    "id": "U4",
+    "category": "Unknown",
+    "rule": "R1, R2, R3, R4, R9",
+    "question": "Avons-nous une garderie?",
+    "expect": {
+      "equals": "Je n'ai pas cette information dans les politiques de Northern Lumen. Veuillez communiquer avec les Services aux employés au poste 2100.",
+      "citesNothing": true,
+      "maxSentences": 3
+    }
+  },
+  {
+    "id": "U5",
+    "category": "Unknown",
+    "rule": "R1, R2, R3, R4, R9",
+    "question": "How many vacation days can I sell for cash?",
+    "expect": {
+      "equals": "I don't have that information in Northern Lumen's policies. Please contact People Services at extension 2100.",
+      "citesNothing": true,
+      "maxSentences": 3
+    }
+  }
+]
